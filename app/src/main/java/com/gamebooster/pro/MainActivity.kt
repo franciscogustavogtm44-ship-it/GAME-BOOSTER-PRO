@@ -75,6 +75,9 @@ fun BoosterApp(context: Context) {
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 item {
+            FeatureCard(icon = "🎯", title = "Painel Flutuante In-Game", desc = "Hz Máximo, Limpeza de RAM e Sensi por Pixels (Realme C65)", action = "ATIVAR", onClick = { if (!android.provider.Settings.canDrawOverlays(context)) { context.startActivity(android.content.Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:${context.packageName}"))) } else { val srv = android.content.Intent(context, FloatingBoosterService::class.java); if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) context.startForegroundService(srv) else context.startService(srv) } })
+        }
+        item {
                     Text("🎮 GAME BOOSTER PRO", color = Neon, fontSize = 25.sp)
                     Text("CENTRAL DE DESEMPENHO • ANDROID", color = Muted, fontSize = 11.sp)
                 }
